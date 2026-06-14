@@ -17,6 +17,137 @@ const HERO_IMAGES = [
   "https://images.unsplash.com/photo-1549576490-b0b4831ef60a?w=1920&q=80",
 ];
 
+// Floating sticky enquiry widget
+const FloatingEnquiry = ({ scrollTo }: { scrollTo: (id: string) => void }) => {
+  const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [goal, setGoal] = useState("Weight Loss");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+      if (scrolled > 0.5 && !submitted) setVisible(true);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [submitted]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setOpen(false);
+    setTimeout(() => setVisible(false), 4000);
+  };
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          initial={{ x: 120, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: 120, opacity: 0 }}
+          transition={{ type: "spring", stiffness: 260, damping: 22 }}
+          className="fixed right-0 top-1/2 -translate-y-1/2 z-50"
+        >
+          {submitted ? (
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="bg-primary text-black px-6 py-4 font-heading text-lg tracking-wider shadow-[0_0_30px_rgba(255,215,0,0.4)] rounded-l-lg"
+            >
+              ✓ We'll call you soon!
+            </motion.div>
+          ) : (
+            <div className="flex items-stretch">
+              {/* Tab trigger */}
+              <button
+                onClick={() => setOpen((p) => !p)}
+                className="bg-primary text-black font-heading tracking-widest text-sm px-3 py-6 rounded-l-lg shadow-[0_0_20px_rgba(255,215,0,0.35)] hover:shadow-[0_0_30px_rgba(255,215,0,0.6)] transition-shadow flex flex-col items-center gap-2 writing-mode-vertical"
+                style={{ writingMode: "vertical-rl", textOrientation: "mixed", letterSpacing: "0.15em" }}
+              >
+                {open ? "✕ CLOSE" : "🎯 FREE TRIAL"}
+              </button>
+
+              {/* Form panel */}
+              <AnimatePresence>
+                {open && (
+                  <motion.div
+                    initial={{ width: 0, opacity: 0 }}
+                    animate={{ width: 280, opacity: 1 }}
+                    exit={{ width: 0, opacity: 0 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 26 }}
+                    className="bg-black border border-primary/40 overflow-hidden shadow-[0_0_30px_rgba(255,215,0,0.15)]"
+                    style={{ minWidth: 0 }}
+                  >
+                    <form onSubmit={handleSubmit} className="p-5 w-[280px] space-y-4">
+                      <div>
+                        <p className="font-heading text-primary text-xl tracking-widest mb-1">BOOK FREE TRIAL</p>
+                        <p className="text-gray-400 text-xs uppercase tracking-wider">Sunshine Fitness · Nalasopara East</p>
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-xs text-gray-400 uppercase tracking-wider">Your Name</label>
+                        <Input
+                          required
+                          value={name}
+                          onChange={e => setName(e.target.value)}
+                          placeholder="Rahul Shah"
+                          className="bg-[#111] border-border focus-visible:ring-primary rounded-none text-sm h-9"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-xs text-gray-400 uppercase tracking-wider">Phone Number</label>
+                        <Input
+                          required
+                          type="tel"
+                          value={phone}
+                          onChange={e => setPhone(e.target.value)}
+                          placeholder="98XXXXXXXX"
+                          className="bg-[#111] border-border focus-visible:ring-primary rounded-none text-sm h-9"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-xs text-gray-400 uppercase tracking-wider">Goal</label>
+                        <select
+                          value={goal}
+                          onChange={e => setGoal(e.target.value)}
+                          className="w-full h-9 rounded-none border border-border bg-[#111] px-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                        >
+                          {["Weight Loss", "Muscle Gain", "General Fitness", "CrossFit", "Other"].map(g => (
+                            <option key={g}>{g}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <button
+                        type="submit"
+                        className="w-full bg-primary hover:bg-primary/90 text-black font-bold uppercase tracking-wider py-2.5 text-sm transition-colors"
+                      >
+                        CLAIM FREE TRIAL
+                      </button>
+                      <p className="text-center text-gray-500 text-xs">
+                        Or{" "}
+                        <button
+                          type="button"
+                          onClick={() => { setOpen(false); scrollTo("contact"); }}
+                          className="text-primary underline underline-offset-2"
+                        >
+                          fill full form
+                        </button>
+                      </p>
+                    </form>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
 // Before / After drag-slider card
 type BAItem = { before: string; after: string; name: string; result: string; program: string };
 const BeforeAfterCard = ({ item, index }: { item: BAItem; index: number }) => {
@@ -799,6 +930,9 @@ export default function SunshineFitnessPage() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Enquiry Widget */}
+      <FloatingEnquiry scrollTo={scrollTo} />
 
       {/* Floating WhatsApp */}
       <a href="https://wa.me/918208771422" target="_blank" rel="noopener noreferrer"
