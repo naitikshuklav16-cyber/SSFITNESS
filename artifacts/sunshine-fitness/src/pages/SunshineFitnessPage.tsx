@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Zap, Menu, X, ChevronDown, Users, Star, Award, LayoutGrid, 
@@ -16,6 +16,95 @@ const HERO_IMAGES = [
   "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1920&q=80",
   "https://images.unsplash.com/photo-1549576490-b0b4831ef60a?w=1920&q=80",
 ];
+
+// Before / After drag-slider card
+type BAItem = { before: string; after: string; name: string; result: string; program: string };
+const BeforeAfterCard = ({ item, index }: { item: BAItem; index: number }) => {
+  const [sliderPos, setSliderPos] = useState(50);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+
+  const updateSlider = useCallback((clientX: number) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const pct = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+    setSliderPos(pct);
+  }, []);
+
+  const onMouseDown = () => { dragging.current = true; };
+  const onMouseMove = (e: React.MouseEvent) => { if (dragging.current) updateSlider(e.clientX); };
+  const onMouseUp = () => { dragging.current = false; };
+  const onTouchMove = (e: React.TouchEvent) => { updateSlider(e.touches[0].clientX); };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.15 }}
+      className="border border-border hover:border-primary/50 transition-colors duration-300 overflow-hidden"
+    >
+      {/* Slider */}
+      <div
+        ref={containerRef}
+        className="relative select-none overflow-hidden cursor-col-resize"
+        style={{ height: 320 }}
+        onMouseDown={onMouseDown}
+        onMouseMove={onMouseMove}
+        onMouseUp={onMouseUp}
+        onMouseLeave={onMouseUp}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onMouseUp}
+      >
+        {/* BEFORE image (full width behind) */}
+        <img src={item.before} alt="Before" className="absolute inset-0 w-full h-full object-cover" draggable={false} />
+
+        {/* AFTER image (clipped to sliderPos) */}
+        <div className="absolute inset-0 overflow-hidden" style={{ width: `${sliderPos}%` }}>
+          <img src={item.after} alt="After" className="absolute inset-0 h-full object-cover" style={{ width: containerRef.current?.offsetWidth ?? 400 }} draggable={false} />
+        </div>
+
+        {/* Dark overlay on BEFORE side */}
+        <div className="absolute inset-0 bg-black/30" style={{ clipPath: `inset(0 0 0 ${sliderPos}%)` }} />
+
+        {/* Divider line */}
+        <div className="absolute top-0 bottom-0 w-0.5 bg-primary shadow-[0_0_10px_rgba(255,215,0,0.8)] z-10 pointer-events-none" style={{ left: `${sliderPos}%` }}>
+          {/* Handle circle */}
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-primary border-2 border-white flex items-center justify-center shadow-lg">
+            <svg className="w-5 h-5 text-black" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5l-5 7 5 7M16 5l5 7-5 7" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        {/* Labels */}
+        <div className="absolute top-3 left-3 z-20 bg-black/70 text-white text-xs font-bold uppercase tracking-widest px-2 py-1">BEFORE</div>
+        <div className="absolute top-3 right-3 z-20 bg-primary text-black text-xs font-bold uppercase tracking-widest px-2 py-1">AFTER</div>
+
+        {/* Hint on first render */}
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 bg-black/60 text-primary text-xs uppercase tracking-wider px-3 py-1 rounded-full pointer-events-none whitespace-nowrap">
+          ← Drag to reveal →
+        </div>
+      </div>
+
+      {/* Card info */}
+      <div className="bg-card p-5 border-t border-border">
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="font-heading text-xl text-white">{item.name}</p>
+            <p className="text-primary font-bold text-sm mt-0.5">{item.result}</p>
+          </div>
+          <span className="text-xs text-gray-400 uppercase tracking-wider bg-black border border-border px-3 py-1">{item.program}</span>
+        </div>
+        <div className="flex mt-3">
+          {[...Array(5)].map((_, j) => (
+            <Star key={j} className="w-4 h-4 text-primary" fill="currentColor" />
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
 
 const SectionHeading = ({ children, subtitle }: { children: React.ReactNode, subtitle?: string }) => (
   <div className="mb-12 text-center">
@@ -381,6 +470,62 @@ export default function SunshineFitnessPage() {
               BOOK A FREE TOUR
             </Button>
           </motion.div>
+        </div>
+      </section>
+
+      {/* 6c. Before & After Transformations */}
+      <section id="transformations" className="py-24 bg-[#0a0a0a]">
+        <div className="container mx-auto px-4">
+          <SectionHeading subtitle="Real Members. Real Results.">TRANSFORMATIONS</SectionHeading>
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {[
+              {
+                before: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80",
+                after:  "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80",
+                name: "Rohan M.",
+                result: "Lost 18kg in 4 months",
+                program: "Fat Loss Program",
+              },
+              {
+                before: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80",
+                after:  "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80",
+                name: "Sneha P.",
+                result: "Lost 12kg in 3 months",
+                program: "CrossFit + Cardio",
+              },
+              {
+                before: "https://images.unsplash.com/photo-1549576490-b0b4831ef60a?w=600&q=80",
+                after:  "https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600&q=80",
+                name: "Vikram S.",
+                result: "Gained 8kg muscle",
+                program: "Weight Training",
+              },
+            ].map((item, i) => (
+              <BeforeAfterCard key={i} item={item} index={i} />
+            ))}
+          </div>
+
+          {/* Stats strip */}
+          <div className="mt-16 grid grid-cols-3 gap-4 max-w-3xl mx-auto">
+            {[
+              { value: "500+", label: "Transformations" },
+              { value: "92%", label: "Success Rate" },
+              { value: "4.9★", label: "Avg. Member Rating" },
+            ].map((stat, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                className="text-center border border-primary/20 bg-black/60 py-6 px-4">
+                <div className="text-4xl font-heading text-primary mb-1">{stat.value}</div>
+                <div className="text-xs text-gray-400 uppercase tracking-widest">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Button onClick={() => scrollTo('contact')} className="bg-primary hover:bg-primary/90 text-black font-bold uppercase tracking-wider rounded-none px-12 py-6 text-lg shadow-[0_0_25px_rgba(255,215,0,0.3)]">
+              START YOUR TRANSFORMATION
+            </Button>
+          </div>
         </div>
       </section>
 
