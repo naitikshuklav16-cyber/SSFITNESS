@@ -1,0 +1,239 @@
+Build a stunning, fully responsive single-page gym website for "Sunshine Fitness" — located in Nalasopara East. The design must be world-class, premium, and visually aggressive using BLACK, YELLOW (#FFD700 / #FFC300), and WHITE as the only colors. No other colors allowed.
+
+DESIGN PHILOSOPHY:
+- Energy. Power. Sunshine. Dominance.
+- The yellow must feel electric — like energy, not caution
+- Black backgrounds with yellow accents = premium gym aesthetic
+- Every section must have bold typography, strong visual hierarchy
+- Micro-animations on scroll for every section (fade-in, slide-up, zoom)
+- Smooth scroll behavior throughout
+- Mobile-first, fully responsive on all screen sizes
+- Custom cursor: yellow glowing dot on desktop
+- Preloader: "SUNSHINE FITNESS" text animates in yellow on black before page loads
+
+---
+
+TYPOGRAPHY:
+- Headings: "Bebas Neue" or "Black Ops One" from Google Fonts — bold, gym-style
+- Body: "Inter" or "Poppins" — clean and readable
+- All caps for section headings
+- Large, aggressive font sizes for hero text (80px+ on desktop)
+
+---
+
+SECTIONS TO BUILD (in this exact order):
+
+---
+
+1. STICKY NAVIGATION BAR
+- Logo: "SUNSHINE FITNESS" in bold yellow on black — lightning bolt icon (⚡) before the name
+- Nav links: Home | About | Services | Trainers | Schedule | Membership | Contact
+- CTA button in nav: "FREE TRIAL" — yellow background, black text, rounded
+- On scroll: nav background becomes solid black with yellow bottom border
+- Hamburger menu on mobile with smooth yellow slide-in drawer
+
+---
+
+2. HERO SECTION
+- Full screen height (100vh)
+- Background: deep black with subtle animated yellow particle effect (floating dots/sparks moving slowly)
+- Main headline (massive font):
+  "WHERE CHAMPIONS
+   ARE BUILT"
+- Subheadline: "Nalasopara's Most Trusted Fitness Destination — 4.9★ Rated by 248 Members"
+- Two CTA buttons side by side:
+  → "START FREE TRIAL" — solid yellow, black text
+  → "EXPLORE PROGRAMS" — outlined yellow, yellow text
+- Scroll down arrow animation in yellow bouncing at bottom
+- Subtle yellow glow behind headline text
+
+---
+
+3. TRUST BADGES / STATS BAR
+- Full-width black bar with yellow dividers
+- 4 animated counting stats:
+  → 500+ Members
+  → 4.9★ Google Rating
+  → 8+ Expert Trainers
+  → 10+ Programs
+- Numbers count up when scrolled into view
+- Yellow icons above each stat
+
+---
+
+4. ABOUT SECTION
+- Left side: bold text block
+  Headline: "NOT JUST A GYM. A TRANSFORMATION HUB."
+  Subtext: "Sunshine Fitness is Nalasopara East's premier air-conditioned fitness center. Whether you're a complete beginner or an advanced athlete — we have a program built for your goal."
+- Right side: stacked yellow accent cards showing key USPs:
+  → ❄️ Fully Air Conditioned
+  → 🏆 4.9 Star Rated
+  → 👶 Beginner Friendly
+  → 🥗 Nutrition Consulting Available
+- Yellow left-border accent line on section
+
+---
+
+5. SERVICES SECTION
+- Section heading: "WHAT WE OFFER"
+- 6 service cards in a 3x2 grid (2x3 on mobile)
+- Each card: black background, yellow icon on top, white service name, short description
+- Cards have yellow glowing border on hover with scale-up animation
+- Services:
+  → 🏋️ Weight Training
+  → 🔥 CrossFit
+  → 🫀 Cardio Training
+  → 🥗 Nutrition Consulting
+  → 🧑‍💼 Personal Training
+  → ⚡ Fat Loss Specialist
+- Below grid: one wide banner card — "BEGINNER FRIENDLY ENVIRONMENT — START TODAY WITH ZERO EXPERIENCE"
+
+---
+
+6. WHY CHOOSE US SECTION
+- Alternating layout (left image placeholder / right text, then flip)
+- 3 key differentiators:
+  → "AIR CONDITIONED COMFORT" — Train in a fully climate-controlled environment
+  → "EXPERT CERTIFIED TRAINERS" — Personalized attention every session
+  → "PROVEN RESULTS" — 500+ transformations and counting
+- Yellow checkmark icons
+- Background: very dark grey (#111) to differentiate from pure black sections
+
+---
+
+7. TRAINER PROFILES SECTION
+- Section heading: "MEET YOUR COACHES"
+- 3 trainer cards in a row (stack on mobile)
+- Each card:
+  → Circular placeholder image with yellow border ring
+  → Trainer Name (bold white)
+  → Specialty (yellow text)
+  → Short bio (white, small)
+  → Instagram icon link (yellow)
+- Trainer names/specialties (use placeholders):
+  → Coach Rahul — Weight Training & Powerlifting
+  → Coach Priya — Fat Loss & Cardio Specialist
+  → Coach Amit — CrossFit & Functional Fitness
+- Cards lift on hover with yellow shadow
+
+---
+
+8. CLASS SCHEDULE SECTION
+- Section heading: "WEEKLY SCHEDULE"
+- Clean table or card-grid layout
+- Days: Monday to Sunday
+- Time slots with class names and trainer
+- Yellow header row, alternating black/dark grey rows
+- Mobile: horizontal scroll table
+- Sample schedule:
+  → Mon/Wed/Fri 6AM — CrossFit (Coach Amit)
+  → Mon-Sat 7AM — Weight Training (Coach Rahul)
+  → Tue/Thu/Sat 8AM — Fat Loss Cardio (Coach Priya)
+  → Daily 9AM — Personal Training (By Appointment)
+  → Mon/Wed/Fri 6PM — Beginner Batch (Coach Rahul)
+  → Tue/Thu 7PM — Nutrition Workshop (Consulting)
+
+---
+
+9. MEMBERSHIP PRICING SECTION
+- Section heading: "CHOOSE YOUR PLAN"
+- 3 pricing cards:
+
+  BASIC — ₹1,200/month
+  → Weight Training Access
+  → Locker Room
+  → Basic Nutrition Tips
+
+  PRO — ₹2,000/month (MOST POPULAR — yellow badge)
+  → Everything in Basic
+  → CrossFit + Cardio Classes
+  → 1 Monthly Nutrition Consult
+  → Personal Progress Tracking
+
+  ELITE — ₹3,500/month
+  → Everything in Pro
+  → Daily Personal Training
+  → Custom Meal Plan
+  → Priority Trainer Access
+  → Body Composition Analysis
+
+- Middle card (PRO) is larger, has yellow background with black text — stands out
+- CTA on each card: "GET STARTED" button
+- Annual plan note below: "Save 20% on Annual Plans — Ask at Reception"
+
+---
+
+10. TESTIMONIALS SECTION
+- Section heading: "WHAT OUR MEMBERS SAY"
+- 3 testimonial cards (auto-scroll carousel on mobile)
+- Each card: dark card, yellow quote marks, white review text, yellow star rating, member name
+- Sample testimonials:
+  → "Best gym in Nalasopara. The trainers are incredibly supportive and the AC makes every session comfortable." — Rohan M. ⭐⭐⭐⭐⭐
+  → "Lost 12kg in 3 months with the Fat Loss program. Couldn't be happier." — Sneha P. ⭐⭐⭐⭐⭐
+  → "As a complete beginner I was nervous — but the coaches made me feel at home from day one." — Vikram S. ⭐⭐⭐⭐⭐
+- Below cards: Google Rating badge — "4.9★ on Google — 248 Reviews"
+
+---
+
+11. CONTACT / FREE TRIAL SECTION
+- Section heading: "START YOUR FREE TRIAL TODAY"
+- Split layout:
+  Left: Contact form
+    → Name (input)
+    → Phone Number (input)
+    → Goal dropdown (Weight Loss / Muscle Gain / Fitness / CrossFit / Other)
+    → Message (textarea)
+    → Submit button: "CLAIM FREE TRIAL" — yellow, black text, full width
+  Right: Contact info cards
+    → 📞 8208771422
+    → 📍 Nalasopara East (Google Maps embed below)
+    → ⏰ Open: 5AM – 10PM Daily
+    → ⭐ 4.9 Rated on Google
+- Google Maps iframe embedded below the split layout
+
+---
+
+12. FOOTER
+- Black background
+- Logo left: "⚡ SUNSHINE FITNESS"
+- Center: quick nav links in yellow
+- Right: social icons (Instagram, YouTube, WhatsApp) in yellow circles
+- Bottom bar: "© 2025 Sunshine Fitness. All Rights Reserved. | Nalasopara East"
+- Thin yellow top border on footer
+
+---
+
+ANIMATIONS & EFFECTS (MUST HAVE):
+- Scroll-triggered fade-in for every section
+- Counter animation on stats
+- Hover glow effects on all cards (yellow box-shadow)
+- Smooth scroll on all nav links
+- Yellow pulsing CTA buttons
+- Parallax subtle effect on hero background
+- Preloader that fades out smoothly
+
+---
+
+TECHNICAL REQUIREMENTS:
+- Pure HTML, CSS, JavaScript — single file
+- No external frameworks except Google Fonts
+- Use Intersection Observer API for scroll animations
+- All placeholder images use: https://placehold.co/ with dark backgrounds
+- Fast loading — no heavy libraries
+- WhatsApp floating button bottom-right corner:
+  → Yellow circle, WhatsApp icon, links to wa.me/918208771422
+  → Tooltip on hover: "Chat With Us"
+
+---
+
+GYM DETAILS TO USE THROUGHOUT:
+- Gym Name: Sunshine Fitness
+- Location: Nalasopara East
+- Phone: 8208771422
+- Rating: 4.9★ (248 reviews)
+- Services: CrossFit, Nutrition Consulting, Personal Training, Weight Training, Cardio, Fat Loss Specialist, Beginner Friendly
+- USP: Air Conditioned Gym
+
+---
+
+GOAL: This website must look like it was built by a ₹50,000 agency. Every pixel must feel premium. Yellow must feel powerful, not cheap. Black must feel luxurious. This is not a basic gym website — this is a brand statement.
