@@ -284,6 +284,106 @@ export default function SunshineFitnessPage() {
         </div>
       </section>
 
+      {/* 6b. Our Gym Gallery */}
+      <section id="gallery" className="py-24 bg-black">
+        <div className="container mx-auto px-4">
+          <SectionHeading subtitle="State-Of-The-Art Equipment">OUR GYM</SectionHeading>
+
+          {/* Feature image + 4 grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-2 gap-3 max-w-6xl mx-auto">
+            {/* Large feature tile */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="col-span-2 row-span-2 relative group overflow-hidden"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80"
+                alt="Gym Floor"
+                className="w-full h-full object-cover min-h-[300px] group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute bottom-6 left-6">
+                <span className="text-primary font-heading text-2xl tracking-widest uppercase">Full AC Gym Floor</span>
+              </div>
+            </motion.div>
+
+            {/* 4 smaller tiles */}
+            {[
+              { src: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=80", label: "Free Weights Zone" },
+              { src: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&q=80", label: "Cable Machines" },
+              { src: "https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80", label: "Cardio Equipment" },
+              { src: "https://images.unsplash.com/photo-1576678927484-cc907957088c?w=800&q=80", label: "CrossFit Area" },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="relative group overflow-hidden"
+              >
+                <img
+                  src={item.src}
+                  alt={item.label}
+                  className="w-full h-48 md:h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-300" />
+                <div className="absolute bottom-3 left-3">
+                  <span className="text-white font-heading text-sm tracking-wider uppercase drop-shadow">{item.label}</span>
+                </div>
+                <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary transition-colors duration-300" />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Equipment highlights strip */}
+          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 max-w-6xl mx-auto">
+            {[
+              { src: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80", label: "Dumbbells" },
+              { src: "https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=400&q=80", label: "Barbells & Plates" },
+              { src: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=400&q=80", label: "Treadmills" },
+              { src: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&q=80", label: "Benches" },
+              { src: "https://images.unsplash.com/photo-1549576490-b0b4831ef60a?w=400&q=80", label: "Pull-up Rigs" },
+              { src: "https://images.unsplash.com/photo-1559758772-2ca4aace6c82?w=400&q=80", label: "Kettlebells" },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.07 }}
+                className="group relative overflow-hidden border border-border hover:border-primary transition-all duration-300"
+              >
+                <img
+                  src={item.src}
+                  alt={item.label}
+                  className="w-full h-28 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="bg-card py-2 px-2 text-center">
+                  <span className="text-xs text-gray-300 font-medium uppercase tracking-wider group-hover:text-primary transition-colors">{item.label}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* CTA banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-12 border border-primary/30 bg-primary/5 p-8 text-center max-w-3xl mx-auto"
+          >
+            <p className="text-primary font-heading text-2xl md:text-3xl tracking-wider mb-2">VISIT US IN PERSON</p>
+            <p className="text-gray-400 mb-6">See our facility for yourself — every piece of equipment is premium, maintained, and ready for your best workout.</p>
+            <Button onClick={() => scrollTo('contact')} className="bg-primary hover:bg-primary/90 text-black font-bold uppercase tracking-wider rounded-none px-10 py-6">
+              BOOK A FREE TOUR
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
       {/* 6. Why Choose Us */}
       <section className="py-24 bg-[#111]">
         <div className="container mx-auto px-4">
